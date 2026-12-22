@@ -1,0 +1,88 @@
+---
+import '@fontsource/libre-caslon-condensed/latin-700.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource/varela-round/latin-400.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import storefront from '../assets/edited/store_front_no_people.png';
+import { shop, hours, holiday, range } from '../data/shop';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const share = await getImage({ src: storefront, width: 1200, format: 'jpg' });
+const shareUrl = Astro.site ? new URL(share.src, Astro.site).href : share.src;
+const pad = (n: number) => String(n).padStart(2, '0') + ':00';
+const ld = {
+	'@context': 'https://schema.org',
+	'@type': 'Bakery',
+	name: shop.name,
+	telephone: '+1-' + shop.phone,
+	email: shop.email,
+	address: { '@type': 'PostalAddress', streetAddress: shop.street, addressLocality: shop.city, addressRegion: shop.state, postalCode: shop.zip, addressCountry: 'US' },
+	openingHoursSpecification: hours.filter((h) => h.time).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.day, opens: pad(h.time![0]), closes: pad(h.time![1]) })),
+	sameAs: [shop.facebook, shop.instagram],
+};
+const live = { hours: hours.map((h) => h.time), labels: hours.map((h) => `${h.day}, ${range(h.time)}`), holiday };
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content={shareUrl} />
+		<meta name="theme-color" content="#17191d" />
+		<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+	</head>
+	<body>
+		<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-4">Skip to content</a>
+		<Header />
+		<main id="main"><slot /></main>
+		<Footer />
+		<script type="application/json" id="live-hours" is:inline set:html={JSON.stringify(live)} />
+		<script>
+			// Works out "open now" in the shop's time zone, whatever the visitor's clock says.
+			type T = [number, number] | null;
+			const { hours, labels, holiday } = JSON.parse(document.getElementById('live-hours')!.textContent!) as {
+				hours: T[]; labels: string[];
+				holiday: null | { days: { date: string; time: T }[]; closedFrom: string; reopens: string; reopensLabel: string };
+			};
+			const p = Object.fromEntries(
+				new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+					.formatToParts(new Date()).map((x) => [x.type, x.value]),
+			);
+			const today = `${p.year}-${p.month}-${p.day}`;
+			const now = Number(p.hour) + Number(p.minute) / 60;
+			const dow = new Date(today + 'T12:00:00Z').getUTCDay();
+			const say = (h: number) => (h === 12 ? 'noon' : h < 12 ? `${h} am` : `${h - 12} pm`);
+			const onBreak = !!holiday && today >= holiday.closedFrom && today < holiday.reopens;
+
+			if (holiday && today >= holiday.reopens) document.querySelectorAll('[data-holiday]').forEach((e) => e.remove());
+
+			const time = (holiday?.days.find((d) => d.date === today)?.time ?? hours[dow]) as T;
+			const breakNext = !!holiday && today < holiday.reopens;
+			let text: string;
+			if (onBreak) text = `Closed for the holidays. Back ${holiday!.reopensLabel}`;
+			else if (time && now >= time[0] && now < time[1]) text = `Open now until ${say(time[1])}`;
+			else if (time && now < time[0]) text = `Opening today at ${say(time[0])}`;
+			else {
+				text = 'Closed right now';
+				for (let i = 1; i < 8; i++) {
+					const d = (dow + i) % 7;
+					const date = new Date(Date.parse(today + 'T12:00:00Z') + i * 864e5).toISOString().slice(0, 10);
+					if (breakNext && date >= holiday!.closedFrom) { text = `Closed for the holidays. Back ${holiday!.reopensLabel}`; break; }
+					if (hours[d]) { text = `Closed now. Next open ${labels[d]}`; break; }
+				}
+			}
+			document.querySelectorAll('[data-status]').forEach((e) => (e.textContent = text));
+			if (!onBreak) document.querySelectorAll(`[data-day="${dow}"]`).forEach((e) => e.setAttribute('data-today', ''));
+		</script>
+	</body>
+</html>

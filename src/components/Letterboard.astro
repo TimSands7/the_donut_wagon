@@ -1,0 +1,22 @@
+---
+import { menu, type Section } from '../data/menu';
+const cols: Section[][] = [[menu.glazed, menu.specialty], [menu.pretzels, menu.breakfast, menu.drinks]];
+---
+<div class="felt casing letters grid gap-x-16 gap-y-10 px-6 py-9 shadow-[0_18px_30px_-18px_rgb(0_0_0/.6)] sm:px-12 sm:py-12 md:grid-cols-2">
+	{cols.map((col) => (
+		<div class="space-y-9">
+			{col.map((s) => (
+				<section>
+					<h3 class="mb-3 text-[1.45rem] !font-normal sm:text-[1.7rem]">{s.title}</h3>
+					<ul class="space-y-1.5 text-[1.02rem] sm:text-[1.15rem]">
+						{s.items.map((i) => <li class="flex justify-between gap-4"><span>{i.name}</span>{i.price && <span>{i.price}</span>}</li>)}
+					</ul>
+				</section>
+			))}
+		</div>
+	))}
+</div>
+<style>
+	h3 { font-family: var(--font-letter); }
+	h3::first-letter { font-size: 1.5em; }
+</style>

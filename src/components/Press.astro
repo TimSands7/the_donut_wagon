@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../assets/homegrown_magazine_feature_pic2.png';
+import { articles } from '../data/shop';
+interface Props { story?: boolean }
+const { story = true } = Astro.props;
+---
+<section id="press" class="border-t border-batten bg-white py-20 lg:py-28">
+	<div class="wrap">
+		<div class="grid items-center gap-10 md:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
+			<Image src={cover} alt="Cover of Homegrown magazine, Oconee County, Fall 2026" widths={[400, 800]} sizes="22rem" class="w-full max-w-sm shadow-[0_18px_30px_-14px_rgb(0_0_0/.5)]" />
+			<div>
+				<h2 class="h-lg">“The little wagon that grew”</h2>
+				<p class="mt-5 max-w-[36rem] text-lg">Homegrown magazine sat down with DeWayne and Verna for its Fall 2026 issue. Writer Jessica Tyler called it a business “built on faith, friendship, and a whole lot of donuts.”</p>
+				{story && <a href="/our-story" class="btn mt-7">Read our story</a>}
+			</div>
+		</div>
+
+		<div class="mt-20 grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
+			<div class="self-start bg-leaf px-8 py-9 text-white">
+				<h3 class="text-[2.6rem]">Best Food Truck 2024</h3>
+				<p class="mt-4">Voted by readers of The Journal in its Best of the Best Reader's Choice Awards.</p>
+			</div>
+			<div>
+				<h3 class="h-md">Also written up in</h3>
+				<ul class="mt-4">
+					{articles.map((a) => (
+						<li class="border-t border-batten py-4">
+							<a href={a.url} class="group block"><span class="text-lg leading-snug font-semibold underline decoration-glaze decoration-2 underline-offset-4 group-hover:decoration-current">{a.title}</span><span class="block text-soft">{a.outlet}</span></a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>

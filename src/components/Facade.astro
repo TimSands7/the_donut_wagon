@@ -1,0 +1,33 @@
+---
+// The shop's stepped false front, sign and barn lights, drawn in CSS.
+interface Props { lines: string[]; as?: 'h1' | 'h2' }
+const { lines, as: Tag = 'h2' } = Astro.props;
+---
+<div class="facade siding">
+	<div class="wing"></div>
+	<div class="tower">
+		<div class="sign">
+			{[0, 1].map((i) => (
+				<svg class:list={['lamp', i && 'right']} viewBox="0 0 60 70" aria-hidden="true">
+					<path d="M30 40V14q0-10 9-10t9 10" fill="none" stroke="#17191d" stroke-width="4" />
+					<path d="M24 38h12l3 8q17 3 19 14H2q2-11 19-14z" fill="#17191d" />
+					<ellipse cx="30" cy="60" rx="28" ry="5" fill="#efe9da" stroke="#17191d" stroke-width="2" />
+				</svg>
+			))}
+			<Tag>{lines.map((l) => <span>{l} </span>)}</Tag>
+		</div>
+	</div>
+	<div class="wing"></div>
+</div>
+<style>
+	.facade { --t: clamp(8px, 1.1vw, 14px); display: grid; grid-template-columns: 1fr minmax(0, min(76%, 38rem)) 1fr; border-top: 3rem solid var(--color-sky); }
+	.wing { margin-bottom: 6.5rem; background: var(--color-sky); border-bottom: var(--t) solid var(--color-trim); }
+	.tower { border: var(--t) solid var(--color-trim); border-bottom: 0; padding: 4.6rem clamp(1rem, 4vw, 3rem) 0; }
+	/* the side trim stops where the wings begin */
+	.tower { border-image: linear-gradient(var(--color-trim) calc(100% - 6.5rem), transparent 0) 1; border-image-width: var(--t); }
+	.sign { position: relative; background: var(--color-trim); color: #fff; text-align: center; padding: 1.5rem 1rem 1.7rem; }
+	.sign > :global(h1), .sign > :global(h2) { font-size: clamp(2.3rem, 6vw, 4rem); line-height: .98; letter-spacing: .02em; text-transform: uppercase; }
+	span { display: block; }
+	.lamp { position: absolute; width: 4rem; left: 8%; top: -3.9rem; }
+	.lamp.right { left: auto; right: 8%; }
+</style>

@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Facade from '../components/Facade.astro';
+import Press from '../components/Press.astro';
+import trailer from '../assets/edited/wagon_trailer.png';
+import line from '../assets/edited/wagon_line.png';
+import storefront from '../assets/edited/store_front_no_people.png';
+---
+<Base title="Our Story | The Donut Wagon Shoppe, Seneca SC" description="How DeWayne and Verna Miller went from construction and family life to a donut trailer, and from the trailer to a shop of their own in Seneca.">
+	<Facade as="h1" lines={['Our story']} />
+	<section class="siding-fade pt-14 pb-20 lg:pb-28">
+		<div class="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_24rem]">
+			<div class="story max-w-[42rem] bg-board text-lg lg:pr-6">
+				<h2 class="h-md">Before the donuts</h2>
+				<p>DeWayne Miller spent about 40 years in construction, building and remodeling houses. Verna was at home raising their children. She had grown up around baking in the Amish-Mennonite community, so a kitchen was nothing new. Owning a food business was.</p>
+				<h2 class="h-md">A trip to Tennessee</h2>
+				<p>A friend knew someone in Tennessee who ran a donut trailer. The Millers went to see it, watched how it worked, and wondered if it could work back home, where there was nothing quite like it. DeWayne made an offer on the recipes and the owner's older trailer. They brought it home and named it The Donut Wagon.</p>
+				<h2 class="h-md">Six years on the road</h2>
+				<p>Easley, Anderson, Walhalla, Hartwell, festivals and events in between. Cold mornings slowed the dough down and summer heat sped it up. The crew worked shoulder to shoulder, and DeWayne once caught a hot pretzel pan across the top of his head. Customers began following the wagon from town to town, checking Facebook to see where it would stop next.</p>
+				<h2 class="h-md">A place to stay put</h2>
+				<p>Today the wagon has a permanent home on Wells Highway in Seneca, with a brick patio beside it. The donuts and pretzels are still made from scratch.</p>
+			</div>
+			<div class="grid content-start gap-8 sm:grid-cols-2 lg:grid-cols-1">
+				<figure><Image src={trailer} alt="The original white Donut Wagon trailer with its serving window lit at dusk" width={440} densities={[1, 2]} class="w-full" /><figcaption>The original wagon</figcaption></figure>
+				<figure><Image src={line} alt="Customers lined up across a parking lot beside the trailer" width={440} densities={[1, 2]} class="w-full" /><figcaption>A line across the parking lot</figcaption></figure>
+				<figure class="sm:col-span-2 lg:col-span-1"><Image src={storefront} alt="The white and black Donut Wagon Shoppe storefront today" widths={[440, 880]} sizes="(min-width:1024px) 24rem, 95vw" class="w-full" /><figcaption>The shop today</figcaption></figure>
+				<p class="bg-board text-[.95rem] text-soft sm:col-span-2 lg:col-span-1">Wagon photos and story from Homegrown magazine, Fall 2026.</p>
+			</div>
+		</div>
+	</section>
+	<Press story={false} />
+</Base>
+<style>
+	.story p { margin: .7rem 0 2.4rem; }
+	.story p:last-child { margin-bottom: 0; }
+	figcaption { padding-top: .5rem; font-weight: 600; background: var(--color-board); }
+</style>

@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import Rope from './Rope.astro';
+import logo from '../assets/edited/logo_transparent.png';
+import { shop } from '../data/shop';
+---
+<footer class="bg-board">
+	<Rope />
+	<div class="wrap grid items-center gap-10 py-14 md:grid-cols-[auto_1fr_auto] md:gap-16">
+		<Image src={logo} alt="The Donut Wagon Shoppe, made from scratch" width={180} densities={[1, 2]} class="w-44" />
+		<address class="leading-loose not-italic">
+			<a class="link" href={shop.maps}>{shop.street}, {shop.city}, {shop.state} {shop.zip}</a><br />
+			<a class="link" href={`tel:+1${shop.phone.replaceAll('-', '')}`}>{shop.phone}</a><br />
+			<a class="link break-all" href={`mailto:${shop.email}`}>{shop.email}</a>
+		</address>
+		<div class="leading-loose">
+			<a class="link" href={shop.facebook}>Facebook</a><br />
+			<a class="link" href={shop.instagram}>Instagram</a>
+		</div>
+	</div>
+	<p class="bg-trim px-5 py-4 text-center text-[.95rem] text-white">DeWayne &amp; Verna Miller, Seneca, South Carolina</p>
+</footer>

@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import patio from '../assets/outdoor_area.png';
+---
+<section id="patio" class="bg-board py-20 lg:py-28">
+	<div class="wrap grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
+		<Image src={patio} alt="The shop's brick patio with Adirondack chairs, picnic tables, umbrellas and a shade sail strung with lights" widths={[640, 1097]} sizes="(min-width:1024px) 58vw, 95vw" class="casing aspect-[5/4] w-full object-cover object-bottom" />
+		<div>
+			<h2 class="h-lg">Pull up a chair and stay a while</h2>
+			<p class="mt-5 text-lg">There's a brick patio right beside the shop, with Adirondack chairs, picnic tables and string lights under a big shade sail. Bring the kids, there's a play area too.</p>
+			<slot />
+		</div>
+	</div>
+</section>

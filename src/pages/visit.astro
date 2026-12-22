@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Facade from '../components/Facade.astro';
+import Hours from '../components/Hours.astro';
+import Patio from '../components/Patio.astro';
+import { shop } from '../data/shop';
+---
+<Base title="Visit & Hours | The Donut Wagon Shoppe, Seneca SC" description="Hours, directions and contact details for The Donut Wagon Shoppe, 15546 Wells Hwy, Seneca, SC 29678.">
+	<Facade as="h1" lines={['Come', 'see us']} />
+	<section class="siding-fade pt-14 pb-20">
+		<div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+			<div class="bg-board">
+				<p data-status class="mb-6 text-xl font-semibold text-leaf">Tuesday through Thursday</p>
+				<h2 class="h-lg">{shop.street}<br />{shop.city}, {shop.state} {shop.zip}</h2>
+				<a class="btn mt-7" href={shop.maps}>Get directions</a>
+				<dl class="mt-12 text-lg">
+					{[
+						['Call', `tel:+1${shop.phone.replaceAll('-', '')}`, shop.phone],
+						['Email', `mailto:${shop.email}`, shop.email],
+						['Facebook', shop.facebook, 'The Donut Wagon'],
+						['Instagram', shop.instagram, '@thedonutwagon2018'],
+					].map(([k, href, v]) => (
+						<div class="flex flex-wrap gap-x-6 border-t border-batten py-3"><dt class="w-24 text-soft">{k}</dt><dd><a class="link break-all" href={href}>{v}</a></dd></div>
+					))}
+				</dl>
+				<p class="mt-8">You may also catch us at local festivals and events. We post stops and any schedule changes on Facebook.</p>
+			</div>
+			<div id="hours"><Hours /></div>
+		</div>
+	</section>
+	<Patio />
+</Base>
