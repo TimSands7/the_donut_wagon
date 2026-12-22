@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+@theme {
+	--color-board: #f8faf9;
+	--color-batten: #d9dfdf;
+	--color-trim: #17191d;
+	--color-felt: #1f2226;
+	--color-ink: #23272b;
+	--color-soft: #555d61;
+	--color-leaf: #304b2c;
+	--color-glaze: #a39171;
+	--color-sky: #bcd6f0;
+	--color-brick: #8f4634;
+	--font-sign: "Libre Caslon Condensed", "Times New Roman", serif;
+	--font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
+	--font-letter: "Varela Round", system-ui, sans-serif;
+}
+
+@layer base {
+	html { scroll-padding-top: 6rem; }
+	body { font-family: var(--font-body); color: var(--color-ink); background: var(--color-board); font-size: 1.0625rem; line-height: 1.6; }
+	h1, h2, h3 { font-family: var(--font-sign); font-weight: 700; line-height: 1.02; text-wrap: balance; }
+	p { text-wrap: pretty; }
+	:focus-visible { outline: 3px solid var(--color-glaze); outline-offset: 3px; }
+	@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@layer components {
+	.wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+	.h-xl { font-size: clamp(2.6rem, 5.6vw, 4.75rem); }
+	.h-lg { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+	.h-md { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.12; }
+	.btn { display: inline-block; padding: .8rem 1.5rem; font-weight: 650; background: var(--color-leaf); color: #fff; border: 2px solid var(--color-leaf); transition: background .15s, color .15s; }
+	.btn:hover { background: #223720; }
+	.btn-line { background: transparent; color: inherit; border-color: currentColor; }
+	.btn-line:hover { background: var(--color-board); color: var(--color-trim); border-color: var(--color-board); }
+	.link { font-weight: 650; text-decoration: underline; text-decoration-color: var(--color-glaze); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+	.link:hover { text-decoration-color: currentColor; }
+
+	/* board-and-batten siding */
+	.siding { background-color: var(--color-board); background-image: repeating-linear-gradient(90deg, #fff 0 5px, var(--color-batten) 5px 7px, transparent 7px 7.5rem); }
+	/* siding that fades out before the content starts, so no line runs behind text */
+	.siding-fade { background-color: var(--color-board); background-image: linear-gradient(transparent, var(--color-board) 3.25rem), repeating-linear-gradient(90deg, #fff 0 5px, var(--color-batten) 5px 7px, transparent 7px 7.5rem); }
+	/* changeable-letter menu board */
+	.felt { background-color: var(--color-felt); background-image: repeating-linear-gradient(180deg, transparent 0 7px, #15171a 7px 9px); color: #fff; }
+	.letters { font-family: var(--font-letter); text-transform: uppercase; letter-spacing: .035em; }
+	/* black window casing */
+	.casing { border: 10px solid var(--color-trim); }
+}

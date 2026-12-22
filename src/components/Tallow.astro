@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { glazedPhoto } from '../data/menu';
+interface Props { photo?: boolean }
+const { photo = true } = Astro.props;
+const why = [
+	['Crisp outside, soft inside', 'Tallow gives a donut a thin golden crust while the middle stays tender.'],
+	['Steady in a hot fryer', 'It is naturally low in the polyunsaturated fats that break down fastest at frying heat. Soybean oil is high in them.'],
+	['A deeper, richer flavor', 'It is the fat many old-time kitchens fried in, and you can taste why.'],
+	['One simple ingredient', 'Tallow is rendered beef fat. We use it in place of soybean oil.'],
+];
+---
+<section id="beef-tallow" class="bg-trim text-white">
+	<div class:list={[photo ? 'grid lg:grid-cols-2' : 'wrap']}>
+		{photo && <Image src={glazedPhoto} alt="Racks of glossy glazed donuts hanging on wooden dowels" widths={[600, 1000]} sizes="(min-width:1024px) 50vw, 100vw" class="h-full max-h-[26rem] w-full object-cover lg:max-h-none" />}
+		<div class:list={['py-16 lg:py-24', photo && 'px-5 sm:px-12 xl:px-20']}>
+			<h2 class="h-lg">Our donuts are fried in beef tallow</h2>
+			<p class="mt-5 max-w-[34rem] text-lg text-white/85">Many donut shops fry in vegetable oil. We do it the old way, and it makes a better donut.</p>
+			<dl class:list={['mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2', photo ? 'max-w-[40rem]' : 'lg:grid-cols-4']}>
+				{why.map(([t, d]) => (
+					<div class="border-t-2 border-glaze pt-4"><dt class="font-sign text-2xl leading-tight font-bold">{t}</dt><dd class="mt-2 text-white/80">{d}</dd></div>
+				))}
+			</dl>
+			<p class="mt-10 max-w-[34rem] text-[.98rem] text-white/75">Because of the tallow, our donuts aren't vegetarian. If you have a food allergy, please ask us before you order.</p>
+		</div>
+	</div>
+</section>

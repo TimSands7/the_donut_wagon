@@ -1,0 +1,12 @@
+---
+// Porch rope, strung between black posts.
+---
+<svg class="block h-16 w-full" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+	{[0, 400, 800].map((x) => (
+		<g fill="none" vector-effect="non-scaling-stroke">
+			<path d={`M${x} 6Q${x + 200} 104 ${x + 400} 6`} stroke="#8d7c60" stroke-width="9" vector-effect="non-scaling-stroke" />
+			<path d={`M${x} 6Q${x + 200} 104 ${x + 400} 6`} stroke="#d3c4a6" stroke-width="7" stroke-dasharray="7 3" vector-effect="non-scaling-stroke" />
+		</g>
+	))}
+	{[0, 400, 800, 1200].map((x) => <path d={`M${x} 0V64`} stroke="#17191d" stroke-width="16" vector-effect="non-scaling-stroke" />)}
+</svg>

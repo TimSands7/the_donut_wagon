@@ -1,16 +1,51 @@
 ---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Facade from '../components/Facade.astro';
+import Letterboard from '../components/Letterboard.astro';
+import Tallow from '../components/Tallow.astro';
+import Patio from '../components/Patio.astro';
+import Press from '../components/Press.astro';
+import storefront from '../assets/edited/store_front_no_people.png';
+import { pick } from '../data/menu';
+import { shop } from '../data/shop';
+const wall = ['Chocolate Peppermint', 'Maple Bacon', 'Regular Soft Pretzel', 'Toasted Coconut'].map(pick);
 ---
+<Base title="The Donut Wagon Shoppe | Scratch-made donuts & soft pretzels in Seneca, SC" description="Glazed and specialty donuts fried in beef tallow, plus hand-crafted soft pretzels, made from scratch at 15546 Wells Hwy in Seneca, South Carolina.">
+	<section>
+		<Image src={storefront} alt="The Donut Wagon Shoppe, a white board-and-batten shop with black trim, rope railing and flower pots" widths={[800, 1400, 1967]} sizes="100vw" loading="eager" fetchpriority="high" class="h-[46svh] min-h-72 w-full object-cover object-[50%_26%] sm:h-[58svh]" />
+		<div class="bg-trim text-white">
+			<div class="wrap grid items-end gap-x-16 gap-y-6 py-9 lg:grid-cols-[1.7fr_1fr] lg:py-11">
+				<h1 class="h-lg">Donuts and soft pretzels, made from scratch in Seneca</h1>
+				<div>
+					<p data-status class="text-lg font-semibold">{shop.street}, {shop.city}</p>
+					<div class="mt-4 flex flex-wrap gap-3">
+						<a class="btn" href="/menu">See the menu</a>
+						<a class="btn btn-line" href={shop.maps}>Get directions</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+	<Facade lines={['On the board']} />
+	<section class="siding-fade pt-14 pb-20 lg:pb-28">
+		<div class="wrap">
+			<p class="mx-auto mb-10 max-w-[38rem] bg-board text-center text-lg">Everything is made fresh, and the menu changes with the season. Here's what we're making this winter.</p>
+			<Letterboard />
+			<div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+				{wall.map((i) => (
+					<figure>
+						<Image src={i.photo!} alt={i.alt!} widths={[400, 700]} sizes="(min-width:1024px) 18rem, 48vw" class="aspect-[4/5] w-full object-cover" style={`object-position:${i.focus ?? '50% 50%'}`} />
+						<figcaption class="bg-board pt-2 font-semibold">{i.name}</figcaption>
+					</figure>
+				))}
+			</div>
+			<p class="mt-8"><a href="/menu" class="link bg-board">See photos of the full menu</a></p>
+		</div>
+	</section>
+
+	<Tallow />
+	<Patio><a href="/visit" class="btn mt-7">Plan a visit</a></Patio>
+	<Press />
+</Base>

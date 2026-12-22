@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Facade from '../components/Facade.astro';
+import Letterboard from '../components/Letterboard.astro';
+import Tallow from '../components/Tallow.astro';
+import { photographed, type Item } from '../data/menu';
+import { shop } from '../data/shop';
+const big = (i: Item) => ['Regular Glazed', 'Regular Soft Pretzel'].includes(i.name);
+---
+<Base title="Menu | The Donut Wagon Shoppe, Seneca SC" description="This season's glazed and specialty donuts, soft pretzels, savory breakfast egg muffins and hot drinks at The Donut Wagon Shoppe.">
+	<Facade as="h1" lines={['Winter', 'menu']} />
+	<section class="siding-fade pt-14 pb-20">
+		<div class="wrap">
+			<Letterboard />
+			<p class="mx-auto mt-8 max-w-[40rem] bg-board text-center text-lg">The menu changes with the season. For prices, big orders or what's left in the case today, call <a class="link whitespace-nowrap" href={`tel:+1${shop.phone.replaceAll('-', '')}`}>{shop.phone}</a>.</p>
+		</div>
+	</section>
+	<section class="border-t border-batten bg-white py-20">
+		<div class="wrap">
+			<h2 class="h-lg">Fresh out of the kitchen</h2>
+			<div class="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-flow-dense md:grid-cols-4 lg:gap-x-6">
+				{photographed.map((i, n) => (
+					<figure class:list={[big(i) && 'col-span-2 md:row-span-2 md:flex md:flex-col', big(i) && n > 0 && 'md:col-start-3']}>
+						<Image src={i.photo!} alt={i.alt!} widths={[400, 700, 1000]} sizes={big(i) ? '(min-width:768px) 38rem, 95vw' : '(min-width:1024px) 18rem, 48vw'} class:list={['w-full object-cover', big(i) ? 'aspect-square md:min-h-0 md:flex-1' : 'aspect-[4/5]']} style={`object-position:${i.focus ?? '50% 50%'}`} />
+						<figcaption class="pt-2 leading-snug font-semibold">{i.name}</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+	</section>
+	<Tallow photo={false} />
+</Base>

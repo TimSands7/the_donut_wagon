@@ -1,0 +1,20 @@
+---
+import { holiday } from '../data/shop';
+const links = [['/menu', 'Menu'], ['/our-story', 'Our Story'], ['/visit', 'Visit']];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+{holiday && (
+	<p data-holiday class="bg-leaf px-5 py-2 text-center text-[.95rem] leading-snug text-white">
+		Closed for the holidays {holiday.closedLabel}. Reopening {holiday.reopensLabel}. <a href="/visit#hours" class="font-semibold underline underline-offset-4">See hours</a>
+	</p>
+)}
+<header class="sticky top-0 z-40 bg-trim text-white">
+	<div class="wrap flex flex-wrap items-center justify-between gap-x-6 py-3">
+		<a href="/" class="font-sign text-[1.45rem] leading-none font-bold tracking-wide uppercase sm:text-[1.7rem]">The Donut Wagon <span class="max-sm:hidden">Shoppe</span></a>
+		<nav aria-label="Main" class="flex gap-5 sm:gap-8">
+			{links.map(([href, label]) => (
+				<a href={href} aria-current={path === href ? 'page' : undefined} class="border-b-2 border-transparent py-2 font-semibold whitespace-nowrap hover:border-glaze aria-[current=page]:border-glaze max-sm:text-[.95rem]">{label}</a>
+			))}
+		</nav>
+	</div>
+</header>
